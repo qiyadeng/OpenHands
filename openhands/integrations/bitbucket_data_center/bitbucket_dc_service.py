@@ -26,10 +26,11 @@ class BitbucketDCService(
     GitService,
     InstallationsService,
 ):
-    """Default implementation of GitService for Bitbucket data center integration.
+    """GitService implementation for Bitbucket Server / Data Center integration.
 
-    This is an extension point in OpenHands that allows applications to customize Bitbucket data center
-    integration behavior. Applications can substitute their own implementation by:
+    This is an extension point in OpenHands that allows applications to customize
+    Bitbucket Server / Data Center integration behavior. Applications can
+    substitute their own implementation by:
     1. Creating a class that inherits from GitService
     2. Implementing all required methods
     3. Setting server_config.bitbucket_service_class to the fully qualified name of the class
@@ -51,7 +52,7 @@ class BitbucketDCService(
         self.external_auth_id = external_auth_id
         self.external_auth_token = external_auth_token
         self.base_domain = base_domain
-        self.BASE_URL = f'https://{base_domain}/rest/api/1.0' if base_domain else ''
+        self.BASE_URL = self._build_base_url(base_domain)
 
         if token:
             token_val = token.get_secret_value()
@@ -66,6 +67,29 @@ class BitbucketDCService(
                 user_id = token_val.split(':', 1)[0]
 
         self.user_id = user_id
+
+    @staticmethod
+    def _build_base_url(base_domain: str | None) -> str:
+        if not base_domain:
+            return ''
+
+        domain = base_domain.strip().rstrip('/')
+        if domain.startswith('http://'):
+            allow_insecure = os.environ.get(
+                'ALLOW_INSECURE_GIT_ACCESS', 'false'
+            ).lower() in ('true', '1', 'yes')
+            if not allow_insecure:
+                raise ValueError(
+                    'Attempting to connect to an insecure git repository over HTTP. '
+                    "If you'd like to allow this nonetheless, set "
+                    'ALLOW_INSECURE_GIT_ACCESS=true as an environment variable.'
+                )
+            return f'{domain}/rest/api/1.0'
+
+        if domain.startswith('https://'):
+            return f'{domain}/rest/api/1.0'
+
+        return f'https://{domain}/rest/api/1.0'
 
     @property
     def provider(self) -> str:

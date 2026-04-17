@@ -468,7 +468,7 @@ describe("LoginContent", () => {
     });
   });
 
-  it("should display Bitbucket Data Center button when configured", () => {
+  it("should display Bitbucket Server / Data Center button when configured", () => {
     render(
       <MemoryRouter>
         <LoginContent

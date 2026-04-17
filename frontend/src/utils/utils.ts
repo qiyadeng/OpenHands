@@ -218,7 +218,9 @@ export const getGitProviderBaseUrl = (
 export const getProviderName = (gitProvider: Provider) => {
   if (gitProvider === "gitlab") return "GitLab";
   if (gitProvider === "bitbucket") return "Bitbucket";
-  if (gitProvider === "bitbucket_data_center") return "Bitbucket Data Center";
+  if (gitProvider === "bitbucket_data_center") {
+    return "Bitbucket Server / Data Center";
+  }
   if (gitProvider === "azure_devops") return "Azure DevOps";
   if (gitProvider === "forgejo") return "Forgejo";
   return "GitHub";
@@ -250,7 +252,8 @@ export const getPRShort = (isGitLab: boolean) => (isGitLab ? "MR" : "PR");
  * constructPullRequestUrl(123, "github", "owner/repo") // "https://github.com/owner/repo/pull/123"
  * constructPullRequestUrl(456, "gitlab", "owner/repo") // "https://gitlab.com/owner/repo/-/merge_requests/456"
  * constructPullRequestUrl(789, "bitbucket", "owner/repo") // "https://bitbucket.org/owner/repo/pull-requests/789"
- * constructPullRequestUrl(789, "bitbucket", "PROJECT/repo", "server.com") // "https://server.com/projects/PROJECT/repos/repo/pull-requests/789"
+ * constructPullRequestUrl(789, "bitbucket_data_center", "PROJECT/repo", "server.com")
+ * // "https://server.com/projects/PROJECT/repos/repo/pull-requests/789"
  */
 export const constructPullRequestUrl = (
   prNumber: number,
@@ -392,7 +395,8 @@ export const constructRepositoryUrl = (
  * constructBranchUrl("github", "owner/repo", "main") // "https://github.com/owner/repo/tree/main"
  * constructBranchUrl("gitlab", "owner/repo", "develop") // "https://gitlab.com/owner/repo/-/tree/develop"
  * constructBranchUrl("bitbucket", "owner/repo", "feature") // "https://bitbucket.org/owner/repo/src/feature"
- * constructBranchUrl("bitbucket", "PROJECT/repo", "feature", "server.com") // "https://server.com/projects/PROJECT/repos/repo/browse?at=refs/heads/feature"
+ * constructBranchUrl("bitbucket_data_center", "PROJECT/repo", "feature", "server.com")
+ * // "https://server.com/projects/PROJECT/repos/repo/browse?at=refs/heads/feature"
  */
 export const constructBranchUrl = (
   provider: Provider,

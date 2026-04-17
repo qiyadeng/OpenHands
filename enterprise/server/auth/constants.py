@@ -39,13 +39,21 @@ ROLE_CHECK_ENABLED = os.getenv('ROLE_CHECK_ENABLED', 'false').lower() in (
 )
 
 DUPLICATE_EMAIL_CHECK = os.getenv('DUPLICATE_EMAIL_CHECK', 'true') in ('1', 'true')
-BITBUCKET_DATA_CENTER_CLIENT_ID = os.getenv(
-    'BITBUCKET_DATA_CENTER_CLIENT_ID', ''
-).strip()
-BITBUCKET_DATA_CENTER_CLIENT_SECRET = os.getenv(
-    'BITBUCKET_DATA_CENTER_CLIENT_SECRET', ''
-).strip()
-BITBUCKET_DATA_CENTER_HOST = os.getenv('BITBUCKET_DATA_CENTER_HOST', '').strip()
+
+
+def _get_env_with_alias(primary: str, alias: str) -> str:
+    return (os.getenv(primary) or os.getenv(alias, '')).strip()
+
+
+BITBUCKET_DATA_CENTER_CLIENT_ID = _get_env_with_alias(
+    'BITBUCKET_DATA_CENTER_CLIENT_ID', 'BITBUCKET_SERVER_CLIENT_ID'
+)
+BITBUCKET_DATA_CENTER_CLIENT_SECRET = _get_env_with_alias(
+    'BITBUCKET_DATA_CENTER_CLIENT_SECRET', 'BITBUCKET_SERVER_CLIENT_SECRET'
+)
+BITBUCKET_DATA_CENTER_HOST = _get_env_with_alias(
+    'BITBUCKET_DATA_CENTER_HOST', 'BITBUCKET_SERVER_HOST'
+)
 BITBUCKET_DATA_CENTER_TOKEN_URL = (
     f'https://{BITBUCKET_DATA_CENTER_HOST}/rest/oauth2/latest/token'
 )

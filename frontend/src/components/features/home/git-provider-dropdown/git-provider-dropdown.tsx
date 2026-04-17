@@ -52,7 +52,7 @@ export function GitProviderDropdown({
       case "bitbucket":
         return "Bitbucket";
       case "bitbucket_data_center":
-        return "Bitbucket Data Center";
+        return "Bitbucket Server / Data Center";
       case "azure_devops":
         return "Azure DevOps";
       case "enterprise_sso":

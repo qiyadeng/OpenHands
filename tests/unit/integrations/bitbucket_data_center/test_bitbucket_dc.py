@@ -20,6 +20,32 @@ def test_init_plain_domain():
     assert svc.BASE_URL == 'https://host.example.com/rest/api/1.0'
 
 
+def test_init_https_domain():
+    svc = BitbucketDCService(
+        token=SecretStr('tok'), base_domain='https://host.example.com/'
+    )
+    assert svc.BASE_URL == 'https://host.example.com/rest/api/1.0'
+
+
+def test_init_http_domain_requires_opt_in(monkeypatch):
+    monkeypatch.delenv('ALLOW_INSECURE_GIT_ACCESS', raising=False)
+
+    with pytest.raises(ValueError, match='ALLOW_INSECURE_GIT_ACCESS'):
+        BitbucketDCService(
+            token=SecretStr('tok'), base_domain='http://host.example.com'
+        )
+
+
+def test_init_http_domain_when_insecure_git_access_allowed(monkeypatch):
+    monkeypatch.setenv('ALLOW_INSECURE_GIT_ACCESS', 'true')
+
+    svc = BitbucketDCService(
+        token=SecretStr('tok'), base_domain='http://host.example.com/'
+    )
+
+    assert svc.BASE_URL == 'http://host.example.com/rest/api/1.0'
+
+
 def test_init_no_domain():
     svc = BitbucketDCService(token=SecretStr('tok'), base_domain=None)
     assert svc.BASE_URL == ''

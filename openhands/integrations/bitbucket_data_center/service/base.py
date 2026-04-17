@@ -21,7 +21,7 @@ from openhands.utils.http_session import httpx_verify_option
 
 class BitbucketDCMixinBase(BaseGitService, HTTPClient):
     """
-    Base mixin for BitBucket data center service containing common functionality
+    Base mixin for Bitbucket Server / Data Center service functionality.
     """
 
     BASE_URL: str = ''  # Set dynamically from domain in __init__
@@ -32,9 +32,9 @@ class BitbucketDCMixinBase(BaseGitService, HTTPClient):
 
     @staticmethod
     def _resolve_primary_email(emails: list[dict]) -> str | None:
-        """Find the primary confirmed email from a list of Bitbucket data center email objects.
+        """Find the primary confirmed email from Bitbucket Server / Data Center.
 
-        Bitbucket data center's /user/emails endpoint returns objects with
+        The /user/emails endpoint returns objects with
         'email', 'is_primary', and 'is_confirmed' keys.
         """
         for entry in emails:
@@ -83,7 +83,7 @@ class BitbucketDCMixinBase(BaseGitService, HTTPClient):
         params: dict | None = None,
         method: RequestMethod = RequestMethod.GET,
     ) -> tuple[Any, dict]:
-        """Make a request to the Bitbucket data center API.
+        """Make a request to the Bitbucket Server / Data Center API.
 
         Args:
             url: The URL to request
@@ -131,7 +131,7 @@ class BitbucketDCMixinBase(BaseGitService, HTTPClient):
     async def _fetch_paginated_data(
         self, url: str, params: dict, max_items: int
     ) -> list[dict]:
-        """Fetch data with pagination support for Bitbucket data center API.
+        """Fetch data with Bitbucket Server / Data Center pagination.
 
         Args:
             url: The API endpoint URL
@@ -165,7 +165,7 @@ class BitbucketDCMixinBase(BaseGitService, HTTPClient):
         return all_items[:max_items]
 
     async def get_user_emails(self) -> list[dict]:
-        """Fetch the authenticated user's email addresses from Bitbucket data center.
+        """Fetch the authenticated user's email addresses.
 
         Calls GET /user/emails which returns a paginated response with a
         'values' list of email objects containing 'email', 'is_primary',
@@ -221,10 +221,10 @@ class BitbucketDCMixinBase(BaseGitService, HTTPClient):
         link_header: str | None = None,
         fetch_default_branch: bool = False,
     ) -> Repository:
-        """Parse a Bitbucket data center API repository response into a Repository object.
+        """Parse a Bitbucket Server / Data Center repository response.
 
         Args:
-            repo: Repository data from Bitbucket data center API
+            repo: Repository data from Bitbucket Server / Data Center API
             link_header: Optional link header for pagination
             fetch_default_branch: Whether to make an additional API call to fetch the
                 default branch. Set to False for listing endpoints to avoid N+1 queries.

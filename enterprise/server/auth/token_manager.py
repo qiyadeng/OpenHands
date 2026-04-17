@@ -472,10 +472,12 @@ class TokenManager:
         if not BITBUCKET_DATA_CENTER_HOST:
             raise ValueError(
                 'BITBUCKET_DATA_CENTER_HOST is not configured. '
-                'Set the BITBUCKET_DATA_CENTER_HOST environment variable.'
+                'Set BITBUCKET_DATA_CENTER_HOST or BITBUCKET_SERVER_HOST.'
             )
         url = BITBUCKET_DATA_CENTER_TOKEN_URL
-        logger.info(f'Refreshing Bitbucket Data Center token with URL: {url}')
+        logger.info(
+            f'Refreshing Bitbucket Server / Data Center token with URL: {url}'
+        )
 
         payload = {
             'client_id': BITBUCKET_DATA_CENTER_CLIENT_ID,
@@ -488,7 +490,7 @@ class TokenManager:
         ) as client:
             response = await client.post(url, data=payload)
             response.raise_for_status()
-            logger.info('Successfully refreshed Bitbucket Data Center token')
+            logger.info('Successfully refreshed Bitbucket Server / Data Center token')
 
             data = response.json()
             return await self._parse_refresh_response(data)

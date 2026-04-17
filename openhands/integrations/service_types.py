@@ -83,10 +83,10 @@ class SuggestedTask(BaseModel):
             return {
                 'requestType': 'Pull Request',
                 'requestTypeShort': 'PR',
-                'apiName': 'Bitbucket Data Center API',
-                'tokenEnvVar': 'BITBUCKET_DATA_CENTER_TOKEN',
+                'apiName': 'Bitbucket Server / Data Center API',
+                'tokenEnvVar': 'BITBUCKET_SERVER_TOKEN or BITBUCKET_DATA_CENTER_TOKEN',
                 'ciSystem': 'Bitbucket Pipelines',
-                'ciProvider': 'Bitbucket Data Center',
+                'ciProvider': 'Bitbucket Server / Data Center',
                 'requestVerb': 'pull request',
             }
 

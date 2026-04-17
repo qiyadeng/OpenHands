@@ -418,14 +418,22 @@ def append_conversation_footer(message: str, conversation_id: str) -> str:
 
 def infer_repo_from_message(user_msg: str) -> list[str]:
     """
-    Extract all repository names in the format 'owner/repo' from various Git provider URLs
-    and direct mentions in text. Supports GitHub, GitLab, and BitBucket.
+    Extract repository names in owner/repo or project/repo format from Git provider
+    URLs and direct mentions in text. Supports GitHub, GitLab, Bitbucket Cloud,
+    and Bitbucket Server / Data Center URLs.
     """
     normalized_msg = re.sub(r'\s+', ' ', user_msg.strip())
 
     git_url_pattern = (
         r'https?://(?:github\.com|gitlab\.com|bitbucket\.org)/'
         r'([a-zA-Z0-9_.-]+)/([a-zA-Z0-9_.-]+?)(?:\.git)?'
+        r'(?:[/?#].*?)?(?=\s|$|[^\w.-])'
+    )
+    bitbucket_server_url_pattern = (
+        r'https?://[^\s/]+/(?:'
+        r'projects/([a-zA-Z0-9_.-]+)/repos/([a-zA-Z0-9_.-]+)'
+        r'|scm/([a-zA-Z0-9_.-]+)/([a-zA-Z0-9_.-]+?)(?:\.git)?'
+        r')'
         r'(?:[/?#].*?)?(?=\s|$|[^\w.-])'
     )
 
@@ -443,6 +451,14 @@ def infer_repo_from_message(user_msg: str) -> list[str]:
     for owner, repo in re.findall(git_url_pattern, normalized_msg):
         repo = re.sub(r'\.git$', '', repo)
         matches[f'{owner}/{repo}'] = True
+
+    for project, repo, scm_project, scm_repo in re.findall(
+        bitbucket_server_url_pattern, normalized_msg
+    ):
+        project_key = project or scm_project
+        repo_slug = repo or scm_repo
+        repo_slug = re.sub(r'\.git$', '', repo_slug)
+        matches[f'{project_key}/{repo_slug}'] = True
 
     # Direct mentions
     for owner, repo in re.findall(direct_pattern, normalized_msg):

@@ -13430,10 +13430,10 @@
     "ca": "Inicia sessió amb Bitbucket"
   },
   "BITBUCKET_DATA_CENTER$CONNECT_TO_BITBUCKET_DATA_CENTER": {
-    "en": "Log in with Bitbucket Data Center",
+    "en": "Log in with Bitbucket Server / Data Center",
     "ja": "Bitbucket Data Centerに接続",
-    "zh-CN": "连接到Bitbucket Data Center",
-    "zh-TW": "連接到Bitbucket Data Center",
+    "zh-CN": "连接到 Bitbucket Server / Data Center",
+    "zh-TW": "連接到 Bitbucket Server / Data Center",
     "ko-KR": "Bitbucket Data Center에 연결",
     "de": "Mit Bitbucket Data Center verbinden",
     "no": "Koble til Bitbucket Data Center",
@@ -14093,10 +14093,10 @@
     "ca": "feu clic aquí per obtenir instruccions"
   },
   "BITBUCKET_DATA_CENTER$TOKEN_LABEL": {
-    "en": "Bitbucket Data Center Token",
+    "en": "Bitbucket Server / Data Center Token",
     "ja": "Bitbucket Data Centerトークン",
-    "zh-CN": "Bitbucket Data Center令牌",
-    "zh-TW": "Bitbucket Data Center權杖",
+    "zh-CN": "Bitbucket Server / Data Center 令牌",
+    "zh-TW": "Bitbucket Server / Data Center 權杖",
     "ko-KR": "Bitbucket Data Center 토큰",
     "no": "Bitbucket Data Center-token",
     "ar": "رمز Bitbucket Data Center",
@@ -14110,10 +14110,10 @@
     "ca": "Token de Bitbucket Data Center"
   },
   "BITBUCKET_DATA_CENTER$HOST_LABEL": {
-    "en": "Bitbucket Data Center Host",
+    "en": "Bitbucket Server / Data Center Host",
     "ja": "Bitbucket Data Centerホスト",
-    "zh-CN": "Bitbucket Data Center主机",
-    "zh-TW": "Bitbucket Data Center主機",
+    "zh-CN": "Bitbucket Server / Data Center 主机",
+    "zh-TW": "Bitbucket Server / Data Center 主機",
     "ko-KR": "Bitbucket Data Center 호스트",
     "no": "Bitbucket Data Center-vert",
     "ar": "مضيف Bitbucket Data Center",
@@ -14127,10 +14127,10 @@
     "ca": "Servidor de Bitbucket Data Center"
   },
   "BITBUCKET_DATA_CENTER$TOKEN_HELP_TEXT": {
-    "en": "Create an <0>HTTP access token</0> in your Bitbucket Data Center instance with repository read/write and pull request read/write permissions. For personal access tokens, use the format 'username:token'. For project tokens, use the format 'x-token-auth:your-token'.",
+    "en": "Create an <0>HTTP access token</0> in your Bitbucket Server or Data Center instance with repository read/write and pull request read/write permissions. For personal access tokens, use the format 'username:token'. For project tokens, use the format 'x-token-auth:your-token'.",
     "ja": "リポジトリの読み取り/書き込みおよびプルリクエストの読み取り/書き込み権限を持つBitbucket Data Centerインスタンスで<0>HTTPアクセストークン</0>を作成してください。個人アクセストークンの場合は、'username:token'の形式を使用してください。プロジェクトトークンの場合は、'x-token-auth:your-token'の形式を使用してください。",
-    "zh-CN": "在您的Bitbucket Data Center实例中创建一个具有仓库读写和拉取请求读写权限的<0>HTTP访问令牌</0>。对于个人访问令牌，请使用格式'username:token'。对于项目令牌，请使用格式'x-token-auth:your-token'。",
-    "zh-TW": "在您的Bitbucket Data Center實例中建立一個具有儲存庫讀寫和拉取請求讀寫權限的<0>HTTP存取權杖</0>。對於個人存取權杖，請使用格式'username:token'。對於專案權杖，請使用格式'x-token-auth:your-token'。",
+    "zh-CN": "在您的 Bitbucket Server 或 Data Center 实例中创建一个具有仓库读写和拉取请求读写权限的<0>HTTP访问令牌</0>。对于个人访问令牌，请使用格式'username:token'。对于项目令牌，请使用格式'x-token-auth:your-token'。",
+    "zh-TW": "在您的 Bitbucket Server 或 Data Center 實例中建立一個具有儲存庫讀寫和拉取請求讀寫權限的<0>HTTP存取權杖</0>。對於個人存取權杖，請使用格式'username:token'。對於專案權杖，請使用格式'x-token-auth:your-token'。",
     "ko-KR": "Bitbucket Data Center 인스턴스에서 저장소 읽기/쓰기 및 풀 리퀘스트 읽기/쓰기 권한이 있는 <0>HTTP 액세스 토큰</0>을 생성하세요. 개인 액세스 토큰의 경우 'username:token' 형식을 사용하세요. 프로젝트 토큰의 경우 'x-token-auth:your-token' 형식을 사용하세요.",
     "no": "Opprett et <0>HTTP-tilgangstoken</0> i din Bitbucket Data Center-instans med lese-/skrivetilgang til repositorier og pull-forespørsler. For personlige tilgangstokener, bruk formatet 'username:token'. For prosjekttokener, bruk formatet 'x-token-auth:your-token'.",
     "ar": "أنشئ <0>رمز وصول HTTP</0> في مثيل Bitbucket Data Center الخاص بك مع أذونات قراءة/كتابة للمستودع وقراءة/كتابة لطلبات السحب. لرموز الوصول الشخصية، استخدم التنسيق 'username:token'. لرموز المشروع، استخدم التنسيق 'x-token-auth:your-token'.",
@@ -15725,10 +15725,10 @@
     "ca": "Enlacça per veure més sobre el token de Bitbucket"
   },
   "GIT$BITBUCKET_DC_TOKEN_HELP_LINK": {
-    "en": "Bitbucket Data Center HTTP access token docs",
+    "en": "Bitbucket Server / Data Center HTTP access token docs",
     "ja": "Bitbucket Data Center HTTPアクセストークンドキュメント",
-    "zh-CN": "Bitbucket Data Center HTTP访问令牌文档",
-    "zh-TW": "Bitbucket Data Center HTTP存取權杖文件",
+    "zh-CN": "Bitbucket Server / Data Center HTTP访问令牌文档",
+    "zh-TW": "Bitbucket Server / Data Center HTTP存取權杖文件",
     "ko-KR": "Bitbucket Data Center HTTP 액세스 토큰 문서",
     "no": "Bitbucket Data Center HTTP-tilgangstoken-dokumentasjon",
     "ar": "وثائق رمز وصول HTTP لـ Bitbucket Data Center",

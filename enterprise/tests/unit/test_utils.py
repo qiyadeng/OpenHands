@@ -91,6 +91,16 @@ def test_infer_repo_from_message():
             'Code is at https://bitbucket.org/atlassian/atlassian-connect-express',
             ['atlassian/atlassian-connect-express'],
         ),
+        # Bitbucket Server / Data Center URLs
+        (
+            'Review '
+            'https://bitbucket.company.com/projects/PROJ/repos/my-repo/pull-requests/12',
+            ['PROJ/my-repo'],
+        ),
+        (
+            'Clone https://bitbucket.company.com/scm/PROJ/my-repo.git',
+            ['PROJ/my-repo'],
+        ),
         # Single direct owner/repo mentions
         ('Please deploy the OpenHands/OpenHands repo', ['OpenHands/OpenHands']),
         ('I need help with the microsoft/vscode repository', ['microsoft/vscode']),

@@ -10,16 +10,17 @@ router = APIRouter(prefix='/bitbucket-dc-proxy')
 BITBUCKET_DC_TIMEOUT = 10  # seconds
 
 
-# Bitbucket Data Center is not an OIDC provider, so keycloak
+# Bitbucket Server / Data Center is not an OIDC provider, so Keycloak
 # can't retrieve user info from it directly.
-# This endpoint proxies requests to bitbucket data center to get user info
-# given a Bitbucket Data Center access token. Keycloak
-# is configured to use this endpoint as the User Info Endpoint
-# for the Bitbucket Data Center OIDC provider.
+# This endpoint proxies requests to Bitbucket Server / Data Center to get user
+# info given a Bitbucket access token. Keycloak is configured to use this endpoint
+# as the User Info Endpoint for the Bitbucket Server / Data Center OAuth provider.
 @router.get('/oauth2/userinfo')
 async def userinfo(request: Request):
     if not BITBUCKET_DATA_CENTER_HOST:
-        raise ValueError('BITBUCKET_DATA_CENTER_HOST must be configured')
+        raise ValueError(
+            'BITBUCKET_DATA_CENTER_HOST or BITBUCKET_SERVER_HOST must be configured'
+        )
     bitbucket_base_url = f'https://{BITBUCKET_DATA_CENTER_HOST}'
 
     auth_header = request.headers.get('Authorization', '')

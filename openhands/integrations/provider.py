@@ -241,7 +241,7 @@ class ProviderHandler:
         try:
             return await service.get_installations()
         except Exception as e:
-            logger.warning(f'Failed to get bitbucket data center projects {e}')
+            logger.warning(f'Failed to get bitbucket server/data center projects {e}')
 
         return []
 
@@ -771,7 +771,7 @@ class ProviderHandler:
                         # Access token format: use x-token-auth
                         remote_url = f'{protocol}://x-token-auth:{token_value}@{domain}/{repo_name}.git'
                 elif provider == ProviderType.BITBUCKET_DATA_CENTER:
-                    # DC uses HTTP Basic auth — token must be in username:token format
+                    # Server / Data Center uses HTTP Basic auth credentials.
                     project, repo_slug = (
                         repo_name.split('/', 1)
                         if '/' in repo_name

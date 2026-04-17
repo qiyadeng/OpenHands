@@ -17,7 +17,7 @@ from openhands.integrations.provider import ProviderType
 async def validate_provider_token(
     token: SecretStr, base_domain: str | None = None
 ) -> ProviderType | None:
-    """Determine whether a token is for GitHub, GitLab, Bitbucket, Bitbucket Data Center, or Azure DevOps by attempting to get user info from the services.
+    """Determine which Git provider accepts a token by checking user access.
 
     Args:
         token: The token to check
@@ -72,7 +72,7 @@ async def validate_provider_token(
     except Exception as e:
         bitbucket_error = e
 
-    # Try Bitbucket Data Center if a base_domain was provided (always self-hosted)
+    # Try Bitbucket Server / Data Center if a base_domain was provided (self-hosted)
     bitbucket_dc_error = None
     if base_domain:
         try:
